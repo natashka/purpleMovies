@@ -1,6 +1,6 @@
 import styles from "./paragraph.module.css";
 import classNames from "classnames";
-import { ParagraphProps } from "./Paragraph.props";
+import { type ParagraphProps } from "./Paragraph.props";
 
 export function Paragraph({ fontSize, text }: ParagraphProps) {
   return (

@@ -4,14 +4,14 @@ import { Button } from "../../components/button/Button.tsx";
 import styles from "./logInPage.module.css";
 import classNames from "classnames";
 import { Main } from "../../layouts/main/Main.tsx";
-import { ChangeEvent, useContext, useEffect, useRef, useState } from "react";
-import { UserContext } from "../../context/UserContext.tsx";
+import { type ChangeEvent, useEffect, useRef, useState } from "react";
+import { useUserContext } from "../../hooks/useUserContext.ts";
 
 export function LogInPage() {
   const [user, setUser] = useState<string>("");
   //const [result, setResult] = useState("");
   //const [currentUser, login, logout] = useUsers();
-  const { login } = useContext(UserContext);
+  const { login } = useUserContext();
 
   const loginButtonRef = useRef<HTMLButtonElement | null>(null);
   const loginInputRef = useRef<HTMLInputElement | null>(null);
@@ -73,12 +73,14 @@ export function LogInPage() {
       <Main>
         <div className={classNames(styles["login"])}>
           <Search
-            ref={loginInputRef}
+            inputProps={{
+              ref: loginInputRef,
+              name: "login",
+              placeholder: "Введите имя",
+              value: user,
+              onChange: handleChange,
+            }}
             isComplex={false}
-            name="login"
-            placeholder="Введите имя"
-            value={user}
-            onChange={handleChange}
             //onKeyDown={handleKeyDown}
           />
           <Button

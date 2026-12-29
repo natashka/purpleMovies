@@ -1,5 +1,5 @@
 import styles from "./header.module.css";
-import { HeaderProps } from "./Header.props";
+import { type HeaderProps } from "./Header.props";
 
 export function Header({ text, ...props }: HeaderProps) {
   return (

@@ -3,7 +3,7 @@ import { Header } from "../../components/header/Header.tsx";
 import { Paragraph } from "../../components/paragraph/Paragraph.tsx";
 import { Search } from "../../components/search/Search.tsx";
 import { Button } from "../../components/button/Button.tsx";
-import { ChangeEvent, useState } from "react";
+import { type ChangeEvent, useState } from "react";
 import { CardList } from "../../components/cardList/CardList.tsx";
 import styles from "./mainPage.module.css";
 import classNames from "classnames";
@@ -35,11 +35,13 @@ export function MainPage() {
           </div>
           <div className={classNames(styles["search"])}>
             <Search
+              inputProps={{
+                name: "search",
+                placeholder: "Введите название",
+                value: value,
+                onChange: handleSearchChange,
+              }}
               isComplex={true}
-              name="search"
-              placeholder="Введите название"
-              value={value}
-              onChange={handleSearchChange}
             />
             <Button onClick={handleSearchClick} text="Искать" />
           </div>

@@ -6,3 +6,7 @@ export interface InputProps extends ComponentProps<"input"> {
   placeholder: string;
   value: string;
 }
+export interface ComplexInputProps {
+  inputProps: InputProps;
+  isComplex: boolean;
+}
