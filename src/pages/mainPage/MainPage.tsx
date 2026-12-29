@@ -1,18 +1,28 @@
-import { Main } from "../../layouts/main/Main.jsx";
-import { Header } from "../../components/header/Header.jsx";
-import { Paragraph } from "../../components/paragraph/Paragraph.jsx";
-import { Search } from "../../components/search/Search.jsx";
-import { Button } from "../../components/button/Button.jsx";
-import { useState } from "react";
-import { CardList } from "../../components/cardList/CardList.jsx";
+import { Main } from "../../layouts/main/Main.tsx";
+import { Header } from "../../components/header/Header.tsx";
+import { Paragraph } from "../../components/paragraph/Paragraph.tsx";
+import { Search } from "../../components/search/Search.tsx";
+import { Button } from "../../components/button/Button.tsx";
+import { ChangeEvent, useState } from "react";
+import { CardList } from "../../components/cardList/CardList.tsx";
 import styles from "./mainPage.module.css";
 import classNames from "classnames";
 
 export function MainPage() {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState<string>("");
 
-  const onSearch = (val) => {
+  const onSearch = (val: string): void => {
     console.log(`Found: ${val}`);
+  };
+
+  const handleSearchChange = (e: ChangeEvent<HTMLInputElement>): void => {
+    setValue(e.target.value);
+  };
+
+  const handleSearchClick = (): void => {
+    if (value.trim() === "") return;
+    onSearch(value);
+    setValue("");
   };
   return (
     <>
@@ -29,18 +39,9 @@ export function MainPage() {
               name="search"
               placeholder="Введите название"
               value={value}
-              onChange={(e) => {
-                e.preventDefault();
-                setValue(e.target.value);
-              }}
+              onChange={handleSearchChange}
             />
-            <Button
-              onClick={() => {
-                onSearch(value);
-                setValue("");
-              }}
-              text="Искать"
-            />
+            <Button onClick={handleSearchClick} text="Искать" />
           </div>
         </div>
         <CardList />

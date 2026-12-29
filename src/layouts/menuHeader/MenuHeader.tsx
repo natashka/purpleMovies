@@ -2,7 +2,7 @@
 import classNames from "classnames";
 import styles from "./menuHeader.module.css";
 import { useContext } from "react";
-import { UserContext } from "../../context/UserContext.jsx";
+import { UserContext } from "../../context/UserContext.tsx";
 
 export function MenuHeader() {
   const { user, isAuth, logout } = useContext(UserContext);

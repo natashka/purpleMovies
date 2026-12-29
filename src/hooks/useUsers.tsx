@@ -1,21 +1,29 @@
-import { useLocalStorage } from "./useLocalStorage.jsx";
+import { useLocalStorage } from "./useLocalStorage.tsx";
+import { type User } from "./User.ts";
 
-export function useUsers() {
+type CurrentUser =
+  | User
+  | {
+      name: null;
+      isLoggedIn: false;
+    };
+
+export function useUsers(): [CurrentUser, (name: string) => void, () => void] {
   // Убедимся, что по дефолту у нас всегда массив, чтобы не было ошибок с .find или .length
-  const [users, setUsers] = useLocalStorage("users", []);
+  const [users, setUsers] = useLocalStorage<User>("users");
 
   // Ищем залогиненного пользователя
-  const currentUser = users?.find((user) => user.isLogined) ?? {
+  const currentUser: CurrentUser = users?.find((user) => user.isLogined) ?? {
     name: null,
     isLogined: false,
   };
 
-  const loginLS = (name) => {
+  const loginLS = (name: string): void => {
     const trimmedName = name.trim();
     if (!trimmedName) return;
 
     // 1. Проверяем, есть ли уже пользователь с таким именем
-    const userExists = users.some((user) => user.name === trimmedName);
+    const userExists: boolean = users.some((user) => user.name === trimmedName);
 
     if (!userExists) {
       // 2. Если пользователя нет, сбрасываем флаг у всех остальных и добавляем нового
@@ -32,7 +40,7 @@ export function useUsers() {
     }
   };
 
-  const logoutLS = () => {
+  const logoutLS = (): void => {
     const nextUsers = users.map((user) => {
       return user.isLogined ? { ...user, isLogined: false } : user;
     });
