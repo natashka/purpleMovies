@@ -1,5 +1,5 @@
 import styles from "./card.module.css";
-import { CardProps } from "./Card.props";
+import { type CardProps } from "./Card.props";
 
 export function Card({ title, image, rating }: CardProps) {
   return (
