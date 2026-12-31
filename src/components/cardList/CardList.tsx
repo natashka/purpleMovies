@@ -1,5 +1,5 @@
-import { moviesList } from "../../assets/data/moviesList.js";
-import { Card } from "../card/Card.jsx";
+import { moviesList } from "../../assets/data/moviesList.ts";
+import { Card } from "../card/Card.tsx";
 import styles from "./cardList.module.css";
 
 export function CardList() {

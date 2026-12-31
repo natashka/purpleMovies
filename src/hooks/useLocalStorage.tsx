@@ -1,19 +1,20 @@
 import { useState } from "react";
 
-export function useLocalStorage(key) {
-  // Инициализируем стейт СИНХРОННО с помощью функции-колбэка
-  const [data, setData] = useState(() => {
+export function useLocalStorage<T>(
+  key: string,
+  initialValue: T[] = [],
+): [T[], (newData: T[]) => void] {
+  const [data, setData] = useState<T[]>(() => {
     try {
       const savedData = localStorage.getItem(key);
-      // Если данные есть, парсим их, если нет — возвращаем пустой массив []
-      return savedData ? JSON.parse(savedData) : [];
+      return savedData ? (JSON.parse(savedData) as T[]) : initialValue;
     } catch (error) {
       console.error("Ошибка чтения из localStorage:", error);
-      return [];
+      return initialValue;
     }
   });
 
-  const saveData = (newData) => {
+  const saveData = (newData: T[]): void => {
     try {
       localStorage.setItem(key, JSON.stringify(newData));
       setData(newData);

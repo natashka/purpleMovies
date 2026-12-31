@@ -1,7 +1,8 @@
 import classNames from "classnames";
 import styles from "./search.module.css";
+import { type ComplexInputProps } from "./Search.props";
 
-export function Search({ ref, isComplex, name, onChange, placeholder, value }) {
+export function Search({ inputProps, isComplex }: ComplexInputProps) {
   return (
     <>
       <div className={classNames(styles.searchWrapper)}>
@@ -13,12 +14,12 @@ export function Search({ ref, isComplex, name, onChange, placeholder, value }) {
           />
         )}
         <input
-          ref={ref}
+          ref={inputProps.ref}
           type={"text"}
-          name={name}
-          onChange={onChange}
-          placeholder={placeholder}
-          value={value}
+          name={inputProps.name}
+          onChange={inputProps.onChange}
+          placeholder={inputProps.placeholder}
+          value={inputProps.value}
           className={classNames(styles.searchField)}
         />
       </div>

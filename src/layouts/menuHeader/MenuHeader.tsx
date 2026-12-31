@@ -1,11 +1,10 @@
 // import BookmarkBorderOutlinedIcon from "@mui/icons-material/BookmarkBorderOutlined";
 import classNames from "classnames";
 import styles from "./menuHeader.module.css";
-import { useContext } from "react";
-import { UserContext } from "../../context/UserContext.jsx";
+import { useUserContext } from "../../hooks/useUserContext.ts";
 
 export function MenuHeader() {
-  const { user, isAuth, logout } = useContext(UserContext);
+  const { user, isAuth, logout } = useUserContext();
   return (
     <header className={classNames(styles.navBar)}>
       <div className={classNames(styles["menu-header__logo"])}>

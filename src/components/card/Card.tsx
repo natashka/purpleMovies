@@ -1,5 +1,7 @@
 import styles from "./card.module.css";
-export function Card({ title, image, rating }) {
+import { type CardProps } from "./Card.props";
+
+export function Card({ title, image, rating }: CardProps) {
   return (
     <div className={styles["card-wrapper"]}>
       <div className={styles["card-poster"]}>

@@ -1,5 +1,5 @@
-import { LogInPage } from "./pages/logIn/LogInPage.jsx";
-import { UserContextProvider } from "./context/UserContext.jsx";
+import { LogInPage } from "./pages/logIn/LogInPage.js";
+import { UserContextProvider } from "./context/UserContext.js";
 
 function App() {
   return (

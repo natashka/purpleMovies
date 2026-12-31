@@ -1,22 +1,22 @@
-import { MenuHeader } from "../../layouts/menuHeader/MenuHeader.jsx";
-import { Search } from "../../components/search/Search.jsx";
-import { Button } from "../../components/button/Button.jsx";
+import { MenuHeader } from "../../layouts/menuHeader/MenuHeader.tsx";
+import { Search } from "../../components/search/Search.tsx";
+import { Button } from "../../components/button/Button.tsx";
 import styles from "./logInPage.module.css";
 import classNames from "classnames";
-import { Main } from "../../layouts/main/Main.jsx";
-import { useContext, useEffect, useRef, useState } from "react";
-import { UserContext } from "../../context/UserContext.jsx";
+import { Main } from "../../layouts/main/Main.tsx";
+import { type ChangeEvent, useEffect, useRef, useState } from "react";
+import { useUserContext } from "../../hooks/useUserContext.ts";
 
 export function LogInPage() {
-  const [user, setUser] = useState("");
+  const [user, setUser] = useState<string>("");
   //const [result, setResult] = useState("");
   //const [currentUser, login, logout] = useUsers();
-  const { login } = useContext(UserContext);
+  const { login } = useUserContext();
 
-  const loginButtonRef = useRef(null);
-  const loginInputRef = useRef(null);
+  const loginButtonRef = useRef<HTMLButtonElement | null>(null);
+  const loginInputRef = useRef<HTMLInputElement | null>(null);
 
-  const handleChange = (event) => {
+  const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
     //event.preventDefault();
     setUser(event.target.value);
   };
@@ -55,7 +55,7 @@ export function LogInPage() {
   };
 
   useEffect(() => {
-    const handleKeyDown = (event) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       // Если пользователь нажал комбинацию Ctrl + Enter (или Cmd + Enter)
       if (event.key === "Enter") {
         event.preventDefault();
@@ -73,12 +73,14 @@ export function LogInPage() {
       <Main>
         <div className={classNames(styles["login"])}>
           <Search
-            ref={loginInputRef}
+            inputProps={{
+              ref: loginInputRef,
+              name: "login",
+              placeholder: "Введите имя",
+              value: user,
+              onChange: handleChange,
+            }}
             isComplex={false}
-            name="login"
-            placeholder="Введите имя"
-            value={user}
-            onChange={handleChange}
             //onKeyDown={handleKeyDown}
           />
           <Button
